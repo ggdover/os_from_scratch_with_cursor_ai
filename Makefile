@@ -3,7 +3,7 @@ OBJCOPY := tools/rust-objcopy
 TARGET := aarch64-unknown-none
 TARGET_DIR := $(if $(CARGO_TARGET_DIR),$(CARGO_TARGET_DIR),target)
 
-.PHONY: all pi3 pi4 clean run-qemu
+.PHONY: all pi3 pi4 clean run-qemu sdimg-pi3
 
 all: pi3 pi4
 
@@ -21,6 +21,12 @@ pi4:
 
 run-qemu: pi3
 	qemu-system-aarch64 -M raspi3b -kernel out/pi3/kernel8.img -serial stdio -display none
+
+# Build an MBR + FAT32 microSD image for Raspberry Pi 3.
+# You must provide FIRMWARE_DIR containing start.elf & fixup.dat (and optionally bootcode.bin).
+sdimg-pi3: pi3
+	@if [ -z "$(FIRMWARE_DIR)" ]; then echo "FIRMWARE_DIR is required (path containing start.elf and fixup.dat)"; exit 2; fi
+	tools/make-sdimg.sh --pi pi3 --firmware "$(FIRMWARE_DIR)" --output out/sdimg-pi3.img
 
 clean:
 	rm -rf out target

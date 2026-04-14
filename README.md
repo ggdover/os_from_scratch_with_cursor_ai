@@ -41,12 +41,32 @@ You should see:
    - For Pi 3: `start.elf`, `fixup.dat` (Pi 3 can also use `start4.elf`/`fixup4.dat`)
    - Also copy `bootcode.bin` if your setup requires it (older Pi 3 boot flows).
 
-   You can obtain these from the official Raspberry Pi firmware repo or by copying
-   them from an existing Raspberry Pi OS boot partition.
+   Tips for obtaining these files:
+   - Get them from the official Raspberry Pi firmware repository (they live under `boot/`).
+     https://github.com/raspberrypi/firmware/tree/master
+   - Download Raspberry Pi OS, flash it once, then copy `start.elf` and `fixup.dat`
+     from the **boot** (FAT) partition.
+
 3. Copy our files:
    - `sdcard/config.txt`
    - `out/pi3/kernel8.img` (for Pi 3) **or** `out/pi4/kernel8.img` (for Pi 4)
 4. Insert the microSD and boot.
+
+### Build a flashable microSD image (Pi 3)
+
+This repo can generate a `dd`-flashable image, but you must provide a directory
+containing Pi boot firmware files:
+
+- `start.elf`
+- `fixup.dat`
+- (optional) `bootcode.bin`
+
+Example (Pi firmware directory is wherever you copied those files to):
+
+```bash
+make sdimg-pi3 FIRMWARE_DIR=/path/to/pi-firmware
+sudo dd if=out/sdimg-pi3.img of=/dev/sdX bs=4M conv=fsync status=progress
+```
 
 ### Wiring / serial settings
 

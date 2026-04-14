@@ -5,6 +5,7 @@ Cargo.lock
 
 # Build outputs for flashing / QEMU
 /out/
+*.img
 
 # Local toolchain / downloads (not needed to reproduce)
 /toolchain/
