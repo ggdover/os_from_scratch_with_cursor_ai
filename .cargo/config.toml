@@ -1,0 +1,9 @@
+[build]
+target = "aarch64-unknown-none"
+
+[target.aarch64-unknown-none]
+linker = "tools/rust-lld"
+rustflags = [
+  "-C", "link-arg=-Tlinker.ld",
+]
+

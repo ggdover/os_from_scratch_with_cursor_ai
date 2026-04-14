@@ -1,0 +1,10 @@
+arm_64bit=1
+enable_uart=1
+
+# On Raspberry Pi 3, PL011 UART is used by Bluetooth by default.
+# This routes PL011 to GPIO14/15 (serial0).
+dtoverlay=disable-bt
+
+# Keep clocks stable for UART output if you switch to mini UART later.
+core_freq=250
+
